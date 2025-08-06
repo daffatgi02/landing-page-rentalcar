@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxDrive - Premium Car Rental Service</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="car-loader">
+            <i class="fas fa-car-side"></i>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6281337547778?text=Halo%20LuxDrive,%20saya%20ingin%20menyewa%20mobil" target="_blank"
+        class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-text">Hubungi Kami</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-40 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="logo flex items-center space-x-3">
+                    <div
+                        class="logo-icon w-12 h-12 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-car text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-800">Lux<span class="text-gray-600">Drive</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-600 hover:text-gray-900 transition-colors">Beranda</a>
+                    <a href="#fleet" class="nav-link text-gray-600 hover:text-gray-900 transition-colors">Armada</a>
+                    <a href="#services" class="nav-link text-gray-600 hover:text-gray-900 transition-colors">Layanan</a>
+                    <a href="#pricing" class="nav-link text-gray-600 hover:text-gray-900 transition-colors">Harga</a>
+                    <a href="#testimonials"
+                        class="nav-link text-gray-600 hover:text-gray-900 transition-colors">Testimoni</a>
+                    <button
+                        class="cta-button px-6 py-2 bg-gradient-to-r from-gray-800 to-gray-700 text-white rounded-full hover:shadow-lg transition-all transform hover:scale-105">
+                        <i class="fab fa-whatsapp mr-2"></i>Booking Sekarang
+                    </button>
+                </div>
+                <button class="md:hidden menu-toggle">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home"
+        class="hero-section min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-100">
+        <div class="absolute inset-0 bg-pattern opacity-5"></div>
+        <div class="container mx-auto px-6 py-20 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="hero-content">
+                    <div class="badge inline-block px-4 py-2 bg-gray-100 rounded-full text-gray-600 mb-6">
+                        <i class="fas fa-star text-yellow-500 mr-2"></i>
+                        Rental Mobil Terpercaya #1 di Yogyakarta
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                        Sewa Mobil <span
+                            class="text-gradient bg-gradient-to-r from-gray-600 to-gray-900 bg-clip-text text-transparent">Premium</span>
+                        <br>Untuk Perjalanan Anda
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Nikmati perjalanan nyaman dengan armada terbaru, harga transparan, dan layanan 24/7. Mulai dari
+                        Rp 350.000/hari.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <a href="https://wa.me/6281337547778?text=Halo%20LuxDrive,%20saya%20ingin%20booking%20mobil"
+                            target="_blank"
+                            class="px-8 py-4 bg-gradient-to-r from-gray-800 to-gray-700 text-white rounded-full hover:shadow-xl transition-all transform hover:scale-105 text-center">
+                            <i class="fab fa-whatsapp mr-2"></i>Booking via WhatsApp
+                        </a>
+                        <button
+                            class="px-8 py-4 bg-white text-gray-800 rounded-full border-2 border-gray-300 hover:border-gray-400 transition-all transform hover:scale-105">
+                            <i class="fas fa-car mr-2"></i>Lihat Armada
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-6 flex-wrap">
+                        <div class="stat-item flex items-center gap-2">
+                            <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-car text-gray-700"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">50+</h3>
+                                <p class="text-sm text-gray-600">Unit Mobil</p>
+                            </div>
+                        </div>
+                        <div class="stat-item flex items-center gap-2">
+                            <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-gray-700"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">5000+</h3>
+                                <p class="text-sm text-gray-600">Pelanggan</p>
+                            </div>
+                        </div>
+                        <div class="stat-item flex items-center gap-2">
+                            <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-gray-700"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">100%</h3>
+                                <p class="text-sm text-gray-600">Asuransi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual relative">
+                    <div class="car-showcase relative">
+                        <div class="floating-badge absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 z-20">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="text-sm font-semibold">Ready Stock</span>
+                            </div>
+                        </div>
+                        <div class="car-image-wrapper relative">
+                            <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800"
+                                alt="Premium Car" class="w-full h-auto rounded-2xl shadow-2xl car-main-image">
+                            <div class="car-glow"></div>
+                        </div>
+                        <div class="feature-cards flex gap-4 mt-6">
+                            <div class="feature-card bg-white p-4 rounded-xl shadow-lg flex-1">
+                                <i class="fas fa-gas-pump text-gray-700 mb-2"></i>
+                                <p class="text-sm text-gray-600">BBM Penuh</p>
+                            </div>
+                            <div class="feature-card bg-white p-4 rounded-xl shadow-lg flex-1">
+                                <i class="fas fa-user-tie text-gray-700 mb-2"></i>
+                                <p class="text-sm text-gray-600">Dengan Sopir</p>
+                            </div>
+                            <div class="feature-card bg-white p-4 rounded-xl shadow-lg flex-1">
+                                <i class="fas fa-clock text-gray-700 mb-2"></i>
+                                <p class="text-sm text-gray-600">24/7 Service</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gray-600 font-semibold">ARMADA KAMI</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4">Pilih Mobil Impian Anda</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Semua mobil dalam kondisi prima dan terawat dengan baik
+                </p>
+            </div>
+
+            <!-- Car Categories -->
+            <div class="flex justify-center gap-4 mb-12 flex-wrap">
+                <button class="category-btn active px-6 py-3 bg-gray-800 text-white rounded-full">Semua</button>
+                <button class="category-btn px-6 py-3 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200">City
+                    Car</button>
+                <button
+                    class="category-btn px-6 py-3 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200">MPV</button>
+                <button
+                    class="category-btn px-6 py-3 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200">SUV</button>
+                <button
+                    class="category-btn px-6 py-3 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200">Premium</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Car Card 1 -->
+                <div
+                    class="car-card bg-gray-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="car-image relative h-48 bg-gradient-to-br from-gray-200 to-gray-300">
+                        <img src="https://imgx.gridoto.com/crop/112x75:978x714/700x465/filters:watermark(file/2017/gridoto/img/watermark.png,5,5,60)/photo/2020/07/14/1723964793.jpeg" alt="Toyota Innova"
+                            class="w-full h-full object-cover">
+                        <div
+                            class="badge-popular absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-fire mr-1"></i>Populer
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Toyota Innova Reborn</h3>
+                                <p class="text-gray-600">MPV Keluarga</p>
+                            </div>
+                            <div class="rating flex gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600">4.8</span>
+                            </div>
+                        </div>
+                        <div class="features grid grid-cols-2 gap-3 mb-4">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-users"></i>
+                                <span>7 Penumpang</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Diesel</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-snowflake"></i>
+                                <span>AC</span>
+                            </div>
+                        </div>
+                        <div class="price-action flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">Mulai dari</p>
+                                <p class="text-2xl font-bold text-gray-900">Rp 550K<span
+                                        class="text-sm text-gray-600">/hari</span></p>
+                            </div>
+                            <a href="https://wa.me/6281337547778?text=Halo,%20saya%20ingin%20menyewa%20Toyota%20Innova%20Reborn"
+                                target="_blank"
+                                class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                                <i class="fab fa-whatsapp mr-1"></i>Booking
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 2 -->
+                <div
+                    class="car-card bg-gray-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="car-image relative h-48 bg-gradient-to-br from-gray-200 to-gray-300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/2020_Honda_Brio_Satya_S_1.2_DD1_%2820211001%29_01.jpg" alt="Honda Brio"
+                            class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Honda Brio</h3>
+                                <p class="text-gray-600">City Car</p>
+                            </div>
+                            <div class="rating flex gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600">4.7</span>
+                            </div>
+                        </div>
+                        <div class="features grid grid-cols-2 gap-3 mb-4">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-users"></i>
+                                <span>5 Penumpang</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-cog"></i>
+                                <span>Manual/AT</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Bensin</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-snowflake"></i>
+                                <span>AC</span>
+                            </div>
+                        </div>
+                        <div class="price-action flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">Mulai dari</p>
+                                <p class="text-2xl font-bold text-gray-900">Rp 350K<span
+                                        class="text-sm text-gray-600">/hari</span></p>
+                            </div>
+                            <a href="https://wa.me/6281337547778?text=Halo,%20saya%20ingin%20menyewa%20Honda%20Brio"
+                                target="_blank"
+                                class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                                <i class="fab fa-whatsapp mr-1"></i>Booking
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Card 3 -->
+                <div
+                    class="car-card bg-gray-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="car-image relative h-48 bg-gradient-to-br from-gray-200 to-gray-300">
+                        <img src="https://indomobilindo.com/wp-content/uploads/2023/01/Mitsubishi-Pajero-Sport-2018.webp" alt="Pajero Sport"
+                            class="w-full h-full object-cover">
+                        <div
+                            class="badge-premium absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white px-3 py-1 rounded-full text-sm">
+                            <i class="fas fa-crown mr-1"></i>Premium
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Pajero Sport</h3>
+                                <p class="text-gray-600">SUV Premium</p>
+                            </div>
+                            <div class="rating flex gap-1">
+                                <i class="fas fa-star text-yellow-400"></i>
+                                <span class="text-sm text-gray-600">4.9</span>
+                            </div>
+                        </div>
+                        <div class="features grid grid-cols-2 gap-3 mb-4">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-users"></i>
+                                <span>7 Penumpang</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-cog"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Diesel</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-snowflake"></i>
+                                <span>AC</span>
+                            </div>
+                        </div>
+                        <div class="price-action flex justify-between items-center">
+                            <div>
+                                <p class="text-sm text-gray-500">Mulai dari</p>
+                                <p class="text-2xl font-bold text-gray-900">Rp 1.2M<span
+                                        class="text-sm text-gray-600">/hari</span></p>
+                            </div>
+                            <a href="https://wa.me/6281337547778?text=Halo,%20saya%20ingin%20menyewa%20Pajero%20Sport"
+                                target="_blank"
+                                class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                                <i class="fab fa-whatsapp mr-1"></i>Booking
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="https://wa.me/6281337547778?text=Halo,%20saya%20ingin%20melihat%20semua%20armada%20yang%20tersedia"
+                    target="_blank"
+                    class="inline-block px-8 py-4 bg-white text-gray-800 rounded-full border-2 border-gray-300 hover:border-gray-400 transition-all transform hover:scale-105">
+                    Lihat Semua Armada <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gray-600 font-semibold">LAYANAN KAMI</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4">Solusi Rental Mobil Terlengkap</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Kami menyediakan berbagai layanan untuk memenuhi kebutuhan transportasi Anda
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <div
+                    class="service-item bg-white rounded-2xl p-6 hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div
+                        class="service-icon w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-calendar-check text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Sewa Harian</h3>
+                    <p class="text-gray-600 mb-4">Rental mobil dengan sistem harian, cocok untuk kebutuhan jangka pendek
+                    </p>
+                    <a href="https://wa.me/6281337547778?text=Info%20sewa%20harian" class="text-blue-600 font-semibold">
+                        Hubungi Kami <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="service-item bg-white rounded-2xl p-6 hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div
+                        class="service-icon w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-calendar-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Sewa Bulanan</h3>
+                    <p class="text-gray-600 mb-4">Paket bulanan dengan harga spesial untuk kebutuhan jangka panjang</p>
+                    <a href="https://wa.me/6281337547778?text=Info%20sewa%20bulanan"
+                        class="text-green-600 font-semibold">
+                        Hubungi Kami <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="service-item bg-white rounded-2xl p-6 hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div
+                        class="service-icon w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-route text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Paket Wisata</h3>
+                    <p class="text-gray-600 mb-4">Paket tour Yogyakarta dan sekitarnya dengan mobil dan driver
+                        berpengalaman</p>
+                    <a href="https://wa.me/6281337547778?text=Info%20paket%20wisata"
+                        class="text-purple-600 font-semibold">
+                        Hubungi Kami <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="service-item bg-white rounded-2xl p-6 hover:shadow-xl transition-all transform hover:-translate-y-2">
+                    <div
+                        class="service-icon w-16 h-16 bg-gradient-to-br from-red-100 to-red-200 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-plane text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Antar Jemput</h3>
+                    <p class="text-gray-600 mb-4">Layanan antar jemput bandara, stasiun, dan hotel 24 jam</p>
+                    <a href="https://wa.me/6281337547778?text=Info%20antar%20jemput" class="text-red-600 font-semibold">
+                        Hubungi Kami <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gray-600 font-semibold">HARGA TRANSPARAN</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4">Paket Sewa Mobil</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Pilih paket yang sesuai dengan kebutuhan Anda
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Package 1 -->
+                <div
+                    class="pricing-card bg-gray-50 rounded-2xl p-8 hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Lepas Kunci</h3>
+                        <p class="text-gray-600">Self Drive</p>
+                    </div>
+                    <div class="price text-center mb-6">
+                        <p class="text-4xl font-bold text-gray-900">Rp 300K</p>
+                        <p class="text-gray-600">per hari</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Mobil bersih & terawat</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">BBM ditanggung penyewa</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Free delivery area kota</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Asuransi basic</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-times-circle text-gray-300"></i>
+                            <span class="text-gray-400">Driver</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6281337547778?text=Saya%20tertarik%20paket%20Lepas%20Kunci" target="_blank"
+                        class="block w-full text-center px-6 py-3 bg-white text-gray-800 rounded-full border-2 border-gray-300 hover:border-gray-400 transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i>Pilih Paket
+                    </a>
+                </div>
+
+                <!-- Package 2 (Popular) -->
+                <div
+                    class="pricing-card bg-gradient-to-br from-gray-800 to-gray-900 text-white rounded-2xl p-8 hover:shadow-2xl transition-transform hover:-translate-y-2 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span
+                            class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                            TERPOPULER
+                        </span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Dengan Sopir</h3>
+                        <p class="text-gray-300">Full Service</p>
+                    </div>
+                    <div class="price text-center mb-6">
+                        <p class="text-4xl font-bold">Rp 450K</p>
+                        <p class="text-gray-300">per hari (12 jam)</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span>Mobil bersih & terawat</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span>Driver profesional</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span>BBM termasuk</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span>Free delivery area kota</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span>Asuransi comprehensive</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6281337547778?text=Saya%20tertarik%20paket%20Dengan%20Sopir" target="_blank"
+                        class="block w-full text-center px-6 py-3 bg-white text-gray-800 rounded-full hover:bg-gray-100 transition-all font-semibold">
+                        <i class="fab fa-whatsapp mr-2"></i>Pilih Paket
+                    </a>
+                </div>
+
+                <!-- Package 3 -->
+                <div
+                    class="pricing-card bg-gray-50 rounded-2xl p-8 hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Paket Wisata</h3>
+                        <p class="text-gray-600">Tour Package</p>
+                    </div>
+                    <div class="price text-center mb-6">
+                        <p class="text-4xl font-bold text-gray-900">Rp 600K</p>
+                        <p class="text-gray-600">per hari (full day)</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Mobil premium</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Driver guide berpengalaman</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">BBM & parkir termasuk</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Rute wisata fleksibel</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-gray-700">Asuransi comprehensive</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6281337547778?text=Saya%20tertarik%20Paket%20Wisata" target="_blank"
+                        class="block w-full text-center px-6 py-3 bg-white text-gray-800 rounded-full border-2 border-gray-300 hover:border-gray-400 transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i>Pilih Paket
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gray-600 font-semibold">TESTIMONI</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-4">Apa Kata Pelanggan Kami</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Kepuasan pelanggan adalah prioritas utama kami
+                </p>
+            </div>
+
+            <div class="testimonials-wrapper grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
+                    <div class="rating flex gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6">"Pelayanan sangat memuaskan! Mobil bersih, wangi, dan driver ramah.
+                        Recommended untuk tour di Yogya!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Budi Santoso</h4>
+                            <p class="text-sm text-gray-600">Wisatawan Jakarta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
+                    <div class="rating flex gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6">"Harga kompetitif dengan kualitas premium. Proses booking mudah via
+                        WhatsApp. Pasti sewa lagi!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Sarah Wijaya</h4>
+                            <p class="text-sm text-gray-600">Business Traveler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all">
+                    <div class="rating flex gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6">"Driver sangat helpful dan tahu banyak spot foto bagus. Mobil nyaman
+                        untuk perjalanan jauh."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Andi Pratama</h4>
+                            <p class="text-sm text-gray-600">Keluarga Surabaya</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-gray-800 to-gray-900 relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern opacity-10"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl font-bold text-white mb-6">Siap Untuk Perjalanan Anda?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Booking sekarang dan dapatkan harga terbaik untuk rental mobil di Yogyakarta
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/6281337547778?text=Halo%20LuxDrive,%20saya%20ingin%20booking%20mobil"
+                    target="_blank"
+                    class="px-8 py-4 bg-white text-gray-900 rounded-full hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg font-semibold inline-flex items-center justify-center">
+                    <i class="fab fa-whatsapp mr-2 text-green-500"></i>Chat WhatsApp Sekarang
+                </a>
+                <a href="tel:+6281337547778"
+                    class="px-8 py-4 bg-transparent text-white rounded-full border-2 border-white hover:bg-white hover:text-gray-900 transition-all transform hover:scale-105 font-semibold inline-flex items-center justify-center">
+                    <i class="fas fa-phone mr-2"></i>Telepon Langsung
+                </a>
+            </div>
+            <div class="mt-12 flex justify-center gap-8 flex-wrap">
+                <div class="flex items-center gap-2 text-white">
+                    <i class="fas fa-clock text-2xl"></i>
+                    <div class="text-left">
+                        <p class="font-semibold">24/7 Service</p>
+                        <p class="text-sm text-gray-300">Siap melayani kapan saja</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-white">
+                    <i class="fas fa-shield-alt text-2xl"></i>
+                    <div class="text-left">
+                        <p class="font-semibold">100% Aman</p>
+                        <p class="text-sm text-gray-300">Asuransi comprehensive</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-white">
+                    <i class="fas fa-medal text-2xl"></i>
+                    <div class="text-left">
+                        <p class="font-semibold">Best Price</p>
+                        <p class="text-sm text-gray-300">Harga terbaik garanteed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center">
+                            <i class="fas fa-car text-gray-900 text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">LuxDrive</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Rental mobil terpercaya di Yogyakarta dengan armada terlengkap dan pelayanan terbaik.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/6281337547778" target="_blank"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#fleet" class="hover:text-white transition-colors">Armada Kami</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Layanan</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Harga</a></li>
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Testimoni</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Layanan</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Sewa Harian</li>
+                        <li>Sewa Bulanan</li>
+                        <li>Paket Wisata</li>
+                        <li>Antar Jemput Bandara</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Kontak</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Jl. Malioboro No. 123, Yogyakarta</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+6281337547778" class="hover:text-white">+62 812-3456-7890</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/6281337547778" target="_blank" class="hover:text-white">WhatsApp
+                                Chat</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@luxdrive.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 LuxDrive Car Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
